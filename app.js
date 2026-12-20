@@ -1,3 +1,10 @@
+const {
+  formatError,
+  beautifyJson,
+  minifyJson,
+  validateJson,
+} = window.JsonTools;
+
 const input = document.getElementById("jsonInput");
 const indentSelect = document.getElementById("indent");
 const beautifyBtn = document.getElementById("beautifyBtn");
@@ -27,57 +34,18 @@ function setStatus(message, type = "neutral") {
 function updateMeta(value) {
   const chars = value.length;
   const lines = value ? value.split("\n").length : 0;
-  metaText.textContent = chars ? `${chars.toLocaleString()} chars · ${lines} lines` : "";
-}
-
-function parseJson(raw) {
-  const trimmed = raw.trim();
-
-  if (!trimmed) {
-    throw new Error("Paste some JSON first.");
-  }
-
-  return JSON.parse(trimmed);
-}
-
-/** Unwrap JSON that was string-encoded (common in logs/APIs), e.g. "{\"a\":1}". */
-function unwrapJson(value) {
-  let current = value;
-  let unwrapped = 0;
-
-  while (typeof current === "string") {
-    const trimmed = current.trim();
-    if (!(trimmed.startsWith("{") || trimmed.startsWith("["))) {
-      break;
-    }
-
-    try {
-      current = JSON.parse(trimmed);
-      unwrapped += 1;
-    } catch {
-      break;
-    }
-  }
-
-  return { value: current, unwrapped };
-}
-
-function formatError(error) {
-  if (error instanceof SyntaxError) {
-    return error.message.replace(/^JSON\.parse:\s*/i, "").replace(/^Unexpected/, "Unexpected");
-  }
-
-  return error.message || "Something went wrong.";
+  metaText.textContent = chars
+    ? `${chars.toLocaleString()} chars · ${lines} lines`
+    : "";
 }
 
 function beautify() {
   try {
-    const parsed = unwrapJson(parseJson(input.value));
-    const spaces = Number(indentSelect.value) || 2;
-    input.value = JSON.stringify(parsed.value, null, spaces);
+    const result = beautifyJson(input.value, indentSelect.value);
+    input.value = result.text;
     updateMeta(input.value);
     setStatus(
-      parsed.unwrapped ? "Beautified (unwrapped escaped JSON)" : "Beautified",
+      result.unwrapped ? "Beautified (unwrapped escaped JSON)" : "Beautified",
       "ok"
     );
   } catch (error) {
@@ -87,11 +55,11 @@ function beautify() {
 
 function minify() {
   try {
-    const parsed = unwrapJson(parseJson(input.value));
-    input.value = JSON.stringify(parsed.value);
+    const result = minifyJson(input.value);
+    input.value = result.text;
     updateMeta(input.value);
     setStatus(
-      parsed.unwrapped ? "Minified (unwrapped escaped JSON)" : "Minified",
+      result.unwrapped ? "Minified (unwrapped escaped JSON)" : "Minified",
       "ok"
     );
   } catch (error) {
@@ -101,9 +69,9 @@ function minify() {
 
 function validate() {
   try {
-    const parsed = unwrapJson(parseJson(input.value));
+    const result = validateJson(input.value);
     setStatus(
-      parsed.unwrapped ? "Valid JSON (escaped string unwrapped)" : "Valid JSON",
+      result.unwrapped ? "Valid JSON (escaped string unwrapped)" : "Valid JSON",
       "ok"
     );
   } catch (error) {

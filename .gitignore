@@ -4,3 +4,8 @@ node_modules/
 .idea/
 .vscode/
 *.log
+company-product-intelligence-datastore-decision.md
+confluence-args.json
+confluence-body-only.txt
+confluence-page-body.html
+confluence-update-payload.json

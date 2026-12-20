@@ -3,9 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      JSON Beautifier &amp; Formatter Online Free — Validate, Pretty Print, Minify | Json Simplifier
-    </title>
+    <title>Free JSON Beautifier &amp; Formatter Online | Json Simplifier</title>
     <meta
       name="description"
       content="Free online JSON beautifier, formatter, and validator. Pretty print or minify JSON, catch syntax errors instantly, and copy clean JSON — no signup, runs in your browser."
@@ -14,7 +12,10 @@
       name="robots"
       content="index, follow, max-snippet:-1, max-image-preview:large"
     />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#0f766e" />
     <link rel="canonical" href="https://jsonsimplifier.vercel.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Json Simplifier" />
@@ -67,8 +68,11 @@
           "JSON formatter / pretty print",
           "JSON minifier",
           "JSON validator with error messages",
+          "Unwrap escaped / double-encoded JSON",
           "Copy formatted JSON"
         ],
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -119,6 +123,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Json Simplifier formats and validates JSON entirely in your browser. Nothing is sent to a backend."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it beautify escaped or double-encoded JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you paste JSON wrapped as a string (for example from logs or APIs with backslash-escaped quotes), Beautify unwraps it and pretty-prints the object or array inside."
             }
           }
         ]
@@ -228,6 +240,10 @@
             payloads
           </li>
           <li>
+            <strong>Unwrap escaped JSON</strong> — handle double-encoded strings
+            from logs and APIs
+          </li>
+          <li>
             <strong>Copy clean JSON</strong> — one click after you format or fix
             it
           </li>
@@ -281,6 +297,15 @@
             is sent to a backend.
           </p>
         </details>
+
+        <details>
+          <summary>Can it beautify escaped or double-encoded JSON?</summary>
+          <p>
+            Yes. If you paste JSON wrapped as a string (for example from logs or
+            APIs with backslash-escaped quotes), Beautify unwraps it and
+            pretty-prints the object or array inside.
+          </p>
+        </details>
       </section>
 
       <footer class="footer">
@@ -290,6 +315,7 @@
       </footer>
     </div>
 
+    <script src="json-tools.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
