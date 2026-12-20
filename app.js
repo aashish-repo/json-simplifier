@@ -3,6 +3,7 @@ const {
   beautifyJson,
   minifyJson,
   validateJson,
+  getJsonStats,
 } = window.JsonTools;
 
 const input = document.getElementById("jsonInput");
@@ -32,11 +33,26 @@ function setStatus(message, type = "neutral") {
 }
 
 function updateMeta(value) {
+  if (!value) {
+    metaText.textContent = "";
+    return;
+  }
+
+  const stats = getJsonStats(value);
+  const parts = [stats.size];
+
+  if (stats.parent) {
+    parts.push(
+      `${stats.parent.count.toLocaleString()} parent ${stats.parent.label}`
+    );
+  }
+
   const chars = value.length;
-  const lines = value ? value.split("\n").length : 0;
-  metaText.textContent = chars
-    ? `${chars.toLocaleString()} chars · ${lines} lines`
-    : "";
+  const lines = value.split("\n").length;
+  parts.push(`${chars.toLocaleString()} chars`);
+  parts.push(`${lines} lines`);
+
+  metaText.textContent = parts.join(" · ");
 }
 
 function beautify() {

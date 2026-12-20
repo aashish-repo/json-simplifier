@@ -6,6 +6,9 @@ const {
   minifyJson,
   validateJson,
   formatError,
+  formatSize,
+  countParentFields,
+  getJsonStats,
 } = require("./json-tools.js");
 
 let passed = 0;
@@ -203,6 +206,28 @@ test("array double-encoded unwraps", () => {
   const result = beautifyJson('"[1,2,{\\"z\\":3}]"', 2);
   assert.ok(result.unwrapped >= 1);
   assert.deepEqual(JSON.parse(result.text)[2], { z: 3 });
+});
+
+test("formatSize reports bytes and kb", () => {
+  assert.equal(formatSize(""), "0 B");
+  assert.ok(formatSize("abc").endsWith(" B"));
+  assert.ok(formatSize("x".repeat(2048)).includes("KB"));
+});
+
+test("countParentFields for object and array roots", () => {
+  assert.deepEqual(countParentFields({ a: 1, b: 2, c: { d: 3 } }), {
+    count: 3,
+    label: "fields",
+  });
+  assert.deepEqual(countParentFields([1, 2]), { count: 2, label: "items" });
+  assert.equal(countParentFields("x"), null);
+});
+
+test("getJsonStats includes size and parent fields", () => {
+  const stats = getJsonStats('{"name":"Aarav","age":28,"tags":["dev"]}');
+  assert.ok(stats.size.length > 0);
+  assert.equal(stats.parent.count, 3);
+  assert.equal(stats.parent.label, "fields");
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

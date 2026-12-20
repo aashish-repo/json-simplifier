@@ -89,6 +89,51 @@
     return { ok: true, unwrapped: parsed.unwrapped, value: parsed.value };
   }
 
+  function getByteLength(text) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(String(text)).length;
+    }
+    return unescape(encodeURIComponent(String(text))).length;
+  }
+
+  function formatSize(text) {
+    const bytes = getByteLength(text);
+    if (bytes === 0) return "0 B";
+    if (bytes < 1024) return `${bytes} B`;
+    const kb = bytes / 1024;
+    return `${kb >= 10 ? kb.toFixed(1) : kb.toFixed(2)} KB`;
+  }
+
+  /** Top-level fields on the root object (or items if root is an array). */
+  function countParentFields(value) {
+    if (Array.isArray(value)) {
+      return { count: value.length, label: value.length === 1 ? "item" : "items" };
+    }
+
+    if (value && typeof value === "object") {
+      const count = Object.keys(value).length;
+      return { count, label: count === 1 ? "field" : "fields" };
+    }
+
+    return null;
+  }
+
+  function getJsonStats(raw) {
+    const text = String(raw ?? "");
+    const size = formatSize(text);
+
+    if (!text.trim()) {
+      return { size, parent: null };
+    }
+
+    try {
+      const parsed = unwrapJson(parseJson(text));
+      return { size, parent: countParentFields(parsed.value) };
+    } catch {
+      return { size, parent: null };
+    }
+  }
+
   const api = {
     stripBom,
     formatError,
@@ -97,6 +142,9 @@
     beautifyJson,
     minifyJson,
     validateJson,
+    formatSize,
+    countParentFields,
+    getJsonStats,
   };
 
   root.JsonTools = api;
