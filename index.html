@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Json Simplifier — paste messy JSON, format it, copy it."
+    />
+    <title>Json Simplifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1 class="brand-name">Json Simplifier</h1>
+        </div>
+        <p class="tagline">Paste messy JSON. Get something you can actually read.</p>
+      </header>
+
+      <main class="workspace">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label class="field">
+              <span class="field-label">
+                Indent
+                <span
+                  class="info-tip"
+                  tabindex="0"
+                  aria-label="Indent controls how many spaces are used for each nested level when you beautify JSON."
+                >
+                  <span class="info-tip-icon" aria-hidden="true">i</span>
+                  <span class="info-tip-bubble" role="tooltip">
+                    How many spaces to add for each nested level when beautifying. Doesn’t change your data — only how it looks.
+                  </span>
+                </span>
+              </span>
+              <select id="indent" aria-label="Indent size">
+                <option value="2" selected>2 spaces</option>
+                <option value="4">4 spaces</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="minifyBtn">
+              Minify
+            </button>
+            <button type="button" class="btn btn-ghost" id="clearBtn">
+              Clear
+            </button>
+            <button type="button" class="btn btn-ghost" id="copyBtn">
+              Copy
+            </button>
+            <button type="button" class="btn btn-primary" id="beautifyBtn">
+              Beautify
+            </button>
+          </div>
+        </div>
+
+        <label class="editor-shell" for="jsonInput">
+          <span class="visually-hidden">JSON input</span>
+          <textarea
+            id="jsonInput"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder='{"paste": "your JSON here"}'
+          ></textarea>
+        </label>
+
+        <div class="status-bar" role="status" aria-live="polite">
+          <span id="statusText" class="status-text">Ready</span>
+          <span id="metaText" class="meta-text"></span>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Tip: <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to beautify
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
