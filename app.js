@@ -40,6 +40,28 @@ function parseJson(raw) {
   return JSON.parse(trimmed);
 }
 
+/** Unwrap JSON that was string-encoded (common in logs/APIs), e.g. "{\"a\":1}". */
+function unwrapJson(value) {
+  let current = value;
+  let unwrapped = 0;
+
+  while (typeof current === "string") {
+    const trimmed = current.trim();
+    if (!(trimmed.startsWith("{") || trimmed.startsWith("["))) {
+      break;
+    }
+
+    try {
+      current = JSON.parse(trimmed);
+      unwrapped += 1;
+    } catch {
+      break;
+    }
+  }
+
+  return { value: current, unwrapped };
+}
+
 function formatError(error) {
   if (error instanceof SyntaxError) {
     return error.message.replace(/^JSON\.parse:\s*/i, "").replace(/^Unexpected/, "Unexpected");
@@ -50,11 +72,14 @@ function formatError(error) {
 
 function beautify() {
   try {
-    const data = parseJson(input.value);
+    const parsed = unwrapJson(parseJson(input.value));
     const spaces = Number(indentSelect.value) || 2;
-    input.value = JSON.stringify(data, null, spaces);
+    input.value = JSON.stringify(parsed.value, null, spaces);
     updateMeta(input.value);
-    setStatus("Beautified", "ok");
+    setStatus(
+      parsed.unwrapped ? "Beautified (unwrapped escaped JSON)" : "Beautified",
+      "ok"
+    );
   } catch (error) {
     setStatus(formatError(error), "error");
   }
@@ -62,10 +87,13 @@ function beautify() {
 
 function minify() {
   try {
-    const data = parseJson(input.value);
-    input.value = JSON.stringify(data);
+    const parsed = unwrapJson(parseJson(input.value));
+    input.value = JSON.stringify(parsed.value);
     updateMeta(input.value);
-    setStatus("Minified", "ok");
+    setStatus(
+      parsed.unwrapped ? "Minified (unwrapped escaped JSON)" : "Minified",
+      "ok"
+    );
   } catch (error) {
     setStatus(formatError(error), "error");
   }
@@ -73,8 +101,11 @@ function minify() {
 
 function validate() {
   try {
-    parseJson(input.value);
-    setStatus("Valid JSON", "ok");
+    const parsed = unwrapJson(parseJson(input.value));
+    setStatus(
+      parsed.unwrapped ? "Valid JSON (escaped string unwrapped)" : "Valid JSON",
+      "ok"
+    );
   } catch (error) {
     setStatus(formatError(error), "error");
   }
