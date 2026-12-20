@@ -54,7 +54,7 @@ Follow the prompts and link the project to your GitHub repo when asked.
 
 Vercel hosts the site (HTTPS + CDN). It does **not** submit your site to Google. You still need to do this:
 
-1. Deploy on Vercel and copy your live URL (example: `https://json-simplifier.vercel.app`).
+1. Deploy on Vercel and copy your live URL (example: `https://jsonsimplifier.vercel.app`).
 2. If your URL is different, update these files to match it, then push again:
    - `index.html` → `canonical`, Open Graph `og:url`, and JSON-LD `url`
    - `robots.txt` → `Sitemap:` line

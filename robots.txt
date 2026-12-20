@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://json-simplifier.vercel.app/sitemap.xml
+Sitemap: https://jsonsimplifier.vercel.app/sitemap.xml
