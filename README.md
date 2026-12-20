@@ -49,3 +49,22 @@ vercel
 ```
 
 Follow the prompts and link the project to your GitHub repo when asked.
+
+## Get indexed on Google (after Vercel)
+
+Vercel hosts the site (HTTPS + CDN). It does **not** submit your site to Google. You still need to do this:
+
+1. Deploy on Vercel and copy your live URL (example: `https://json-simplifier.vercel.app`).
+2. If your URL is different, update these files to match it, then push again:
+   - `index.html` → `canonical`, Open Graph `og:url`, and JSON-LD `url`
+   - `robots.txt` → `Sitemap:` line
+   - `sitemap.xml` → `<loc>` URL
+3. Go to [Google Search Console](https://search.google.com/search-console).
+4. Add a **URL prefix** property with your Vercel URL.
+5. Verify (HTML tag or DNS — URL prefix HTML file/meta is fine).
+6. Submit `https://YOUR-DOMAIN/sitemap.xml` under **Sitemaps**.
+7. Use **URL Inspection → Request indexing** on the homepage.
+
+### SEO reality check
+
+Keywords like “json beautifier” / “json formatter” are very competitive. On-page SEO helps Google *understand* the page; ranking near the top usually also needs time, backlinks, and people actually using/sharing the tool. A custom domain (e.g. `jsonsimplifier.com`) is nicer for branding later, but not required to get indexed.

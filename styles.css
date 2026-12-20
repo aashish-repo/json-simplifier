@@ -344,6 +344,27 @@ textarea::placeholder {
   font-size: 0.8rem;
 }
 
+.seo-copy {
+  max-width: 38rem;
+  padding-top: 0.35rem;
+  animation: rise 0.8s ease 0.12s both;
+}
+
+.seo-copy h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.seo-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
 .footer {
   margin-top: auto;
   padding-top: 0.5rem;
