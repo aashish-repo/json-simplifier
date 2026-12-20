@@ -1,6 +1,7 @@
 const input = document.getElementById("jsonInput");
 const indentSelect = document.getElementById("indent");
 const beautifyBtn = document.getElementById("beautifyBtn");
+const validateBtn = document.getElementById("validateBtn");
 const minifyBtn = document.getElementById("minifyBtn");
 const clearBtn = document.getElementById("clearBtn");
 const copyBtn = document.getElementById("copyBtn");
@@ -70,6 +71,15 @@ function minify() {
   }
 }
 
+function validate() {
+  try {
+    parseJson(input.value);
+    setStatus("Valid JSON", "ok");
+  } catch (error) {
+    setStatus(formatError(error), "error");
+  }
+}
+
 function clearEditor() {
   input.value = "";
   updateMeta("");
@@ -95,6 +105,7 @@ async function copyOutput() {
 }
 
 beautifyBtn.addEventListener("click", beautify);
+validateBtn.addEventListener("click", validate);
 minifyBtn.addEventListener("click", minify);
 clearBtn.addEventListener("click", clearEditor);
 copyBtn.addEventListener("click", copyOutput);

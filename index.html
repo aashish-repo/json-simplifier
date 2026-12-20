@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JSON Beautifier Online — Free JSON Formatter | Json Simplifier</title>
+    <title>
+      JSON Beautifier &amp; Formatter Online Free — Validate, Pretty Print, Minify | Json Simplifier
+    </title>
     <meta
       name="description"
-      content="Free online JSON beautifier and formatter. Paste messy JSON, format or minify it instantly, fix errors, and copy clean JSON. No signup."
+      content="Free online JSON beautifier, formatter, and validator. Pretty print or minify JSON, catch syntax errors instantly, and copy clean JSON — no signup, runs in your browser."
     />
     <meta
       name="robots"
@@ -18,11 +20,11 @@
     <meta property="og:site_name" content="Json Simplifier" />
     <meta
       property="og:title"
-      content="JSON Beautifier Online — Free JSON Formatter"
+      content="Free JSON Beautifier, Formatter &amp; Validator Online"
     />
     <meta
       property="og:description"
-      content="Paste messy JSON and get clean, readable output in one click. Free JSON beautifier, formatter, and minifier."
+      content="Paste messy JSON and pretty print, minify, or validate it in one click. Free JSON formatter — no signup."
     />
     <meta property="og:url" content="https://jsonsimplifier.vercel.app/" />
     <meta property="og:locale" content="en_US" />
@@ -30,11 +32,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="JSON Beautifier Online — Json Simplifier"
+      content="JSON Beautifier &amp; Formatter Online — Json Simplifier"
     />
     <meta
       name="twitter:description"
-      content="Free JSON beautifier and formatter. Paste, format, minify, copy — no signup."
+      content="Free JSON beautifier, formatter, validator, and minifier. Paste, fix, copy."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,16 +52,76 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Json Simplifier",
+        "alternateName": [
+          "JSON Beautifier",
+          "JSON Formatter",
+          "Online JSON Validator"
+        ],
         "url": "https://jsonsimplifier.vercel.app/",
-        "description": "Free online JSON beautifier and formatter. Paste, format, minify, and copy JSON instantly.",
+        "description": "Free online JSON beautifier, formatter, validator, and minifier. Pretty print messy JSON, fix errors, and copy clean output in your browser.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
+        "featureList": [
+          "JSON beautifier",
+          "JSON formatter / pretty print",
+          "JSON minifier",
+          "JSON validator with error messages",
+          "Copy formatted JSON"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a JSON beautifier?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A JSON beautifier (also called a JSON formatter or pretty printer) takes compact or hard-to-read JSON and adds indentation and line breaks so nested objects and arrays are easy to scan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I format JSON online for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your JSON into Json Simplifier, choose 2 or 4 space indent, and click Beautify. The tool formats JSON in your browser — free, with no signup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tool validate and fix JSON errors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click Validate (or Beautify) to check if your JSON is valid. If there is a syntax error, Json Simplifier shows the exact parser message so you can correct missing commas, quotes, or brackets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between beautify and minify JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Beautify (pretty print) makes JSON readable with indentation. Minify removes extra spaces and line breaks to create a compact string useful for APIs, logs, or storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my JSON uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Json Simplifier formats and validates JSON entirely in your browser. Nothing is sent to a backend."
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -73,7 +135,8 @@
           <h1 class="brand-name">Json Simplifier</h1>
         </div>
         <p class="tagline">
-          Free online JSON beautifier — paste messy JSON, format it, copy it.
+          Free JSON beautifier, formatter &amp; validator — pretty print, minify,
+          and fix JSON online.
         </p>
       </header>
 
@@ -102,6 +165,9 @@
           </div>
 
           <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="validateBtn">
+              Validate
+            </button>
             <button type="button" class="btn btn-ghost" id="minifyBtn">
               Minify
             </button>
@@ -135,13 +201,86 @@
       </main>
 
       <section class="seo-copy" aria-labelledby="seo-heading">
-        <h2 id="seo-heading">Simple JSON formatter for everyday work</h2>
+        <h2 id="seo-heading">Online JSON beautifier, formatter, and validator</h2>
         <p>
-          Json Simplifier is a free JSON beautifier and JSON formatter you can
-          use in the browser. Paste minified or broken-looking JSON, beautify it
-          with readable indent, minify it for APIs, and copy the result — with
-          clear error messages when the JSON is invalid.
+          Json Simplifier is a free online JSON beautifier and JSON formatter for
+          developers. Paste minified API responses, config files, or logs, then
+          pretty print JSON with clean indent, minify JSON for transport, or
+          validate JSON to catch syntax errors before they break your app.
         </p>
+
+        <h3>What you can do here</h3>
+        <ul class="seo-list">
+          <li>
+            <strong>Beautify / pretty print JSON</strong> — readable nesting with
+            2 or 4 space indent
+          </li>
+          <li>
+            <strong>Format JSON online</strong> — instant formatting in the
+            browser, no install
+          </li>
+          <li>
+            <strong>Validate JSON</strong> — check for invalid JSON and see the
+            exact error message
+          </li>
+          <li>
+            <strong>Minify JSON</strong> — compact output for APIs, storage, or
+            payloads
+          </li>
+          <li>
+            <strong>Copy clean JSON</strong> — one click after you format or fix
+            it
+          </li>
+        </ul>
+      </section>
+
+      <section class="seo-copy faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">JSON formatter FAQ</h2>
+
+        <details>
+          <summary>What is a JSON beautifier?</summary>
+          <p>
+            A JSON beautifier (also called a JSON formatter or pretty printer)
+            takes compact or hard-to-read JSON and adds indentation and line
+            breaks so nested objects and arrays are easy to scan.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I format JSON online for free?</summary>
+          <p>
+            Paste your JSON above, choose 2 or 4 space indent, and click
+            Beautify. Json Simplifier formats JSON in your browser — free, with
+            no signup.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can this tool validate and help correct JSON?</summary>
+          <p>
+            Yes. Click Validate (or Beautify). If the JSON is invalid, you’ll
+            see the exact parser error so you can fix missing commas, quotes, or
+            brackets. The tool doesn’t auto-rewrite broken JSON for you — it
+            shows where validation failed.
+          </p>
+        </details>
+
+        <details>
+          <summary>Beautify vs minify JSON — what’s the difference?</summary>
+          <p>
+            Beautify (pretty print) makes JSON readable with indentation. Minify
+            removes extra spaces and line breaks for a compact string useful in
+            APIs, logs, or storage.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is my JSON uploaded to a server?</summary>
+          <p>
+            No. Formatting and validation run entirely in your browser. Nothing
+            is sent to a backend.
+          </p>
+        </details>
       </section>
 
       <footer class="footer">
